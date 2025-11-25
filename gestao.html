@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Doações - Conectando doadores a quem mais precisa</title>
+    <meta name="description" content="Plataforma que conecta doadores a organizações que precisam de ajuda. Transparência, conexão rápida e impacto real.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: "#f0f9f4",
+                            100: "#dcf2e3",
+                            500: "#22c55e",
+                            600: "#16a34a",
+                            700: "#15803d"
+                        },
+                        gray: {
+                            50: "#f9fafb",
+                            100: "#f3f4f6",
+                            200: "#e5e7eb",
+                            300: "#d1d5db",
+                            400: "#9ca3af",
+                            500: "#6b7280",
+                            600: "#4b5563",
+                            700: "#374151",
+                            800: "#1f2937",
+                            900: "#111827"
+                        }
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "system-ui", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-primary-500 rounded-full"></div>
+                    <span class="text-xl font-semibold text-gray-800">GestãoDoações</span>
+                </div>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-600 hover:text-primary-500 transition-colors">Início</a>
+                    <a href="#" class="text-gray-600 hover:text-primary-500 transition-colors">Organizações</a>
+                    <a href="#" class="text-gray-600 hover:text-primary-500 transition-colors">Como Funciona</a>
+                    <a href="#" class="text-gray-600 hover:text-primary-500 transition-colors">Entrar</a>
+                    <button class="bg-primary-500 text-white px-6 py-2 rounded-full hover:bg-primary-600 transition-colors">
+                        Criar Conta
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gray-50 overflow-hidden">
+        <div class="container mx-auto px-4 py-16 md:py-24">
+            <div class="flex flex-col md:flex-row items-center">
+                <!-- Text Content -->
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight mb-6">
+                        Conectando doadores a quem mais precisa
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 max-w-lg">
+                        Uma plataforma segura e transparente para fazer a diferença na vida de quem precisa. Sua doação chega onde é mais necessária.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button class="bg-primary-500 text-white px-8 py-3 rounded-full hover:bg-primary-600 transition-colors font-medium">
+                            Quero Doar
+                        </button>
+                        <button class="border-2 border-primary-500 text-primary-500 px-8 py-3 rounded-full hover:bg-primary-50 transition-colors font-medium">
+                            Quero Receber
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hero Image -->
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-full h-64 md:h-80 lg:h-96 bg-primary-100 rounded-2xl overflow-hidden">
+                            <img 
+                                src="https://picsum.photos/600/400?random=1" 
+                                alt="Pessoas se ajudando - solidariedade e doação" 
+                                class="w-full h-full object-cover"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-primary-500 rounded-2xl opacity-20"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Por que escolher nossa plataforma?
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Garantimos que sua doação tenha o máximo de impacto com total transparência
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 - Transparência -->
+                <div class="bg-gray-50 p-8 rounded-2xl card-hover text-center">
+                    <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-eye text-primary-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Transparência</h3>
+                    <p class="text-gray-600">
+                        Acompanhe cada etapa da sua doação e veja exatamente como seu dinheiro está sendo utilizado.
+                    </p>
+                </div>
+                
+                <!-- Card 2 - Conexão Rápida -->
+                <div class="bg-gray-50 p-8 rounded-2xl card-hover text-center">
+                    <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-bolt text-primary-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Conexão Rápida</h3>
+                    <p class="text-gray-600">
+                        Conectamos você diretamente com organizações que precisam de ajuda, sem intermediários.
+                    </p>
+                </div>
+                
+                <!-- Card 3 - Impacto Real -->
+                <div class="bg-gray-50 p-8 rounded-2xl card-hover text-center">
+                    <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-heart text-primary-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Impacto Real</h3>
+                    <p class="text-gray-600">
+                        Sua doação faz a diferença real na vida das pessoas. Veja os resultados das suas contribuições.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Organizations -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Organizações em Destaque
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Conheça algumas das organizações que estão fazendo a diferença com a ajuda de doadores como você.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Organization 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img 
+                            src="https://picsum.photos/300/200?random=2" 
+                            alt="ONG Esperança - ajudando crianças carentes" 
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">ONG Esperança</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Apoio educacional para crianças em situação de vulnerabilidade.
+                        </p>
+                        <button class="w-full bg-primary-500 text-white py-2 rounded-full hover:bg-primary-600 transition-colors">
+                            Ver Mais
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Organization 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img 
+                            src="https://picsum.photos/300/200?random=3" 
+                            alt="Instituto Solidário - assistência a idosos" 
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Instituto Solidário</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Cuidados e assistência para idosos em situação de abandono.
+                        </p>
+                        <button class="w-full bg-primary-500 text-white py-2 rounded-full hover:bg-primary-600 transition-colors">
+                            Ver Mais
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Organization 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img 
+                            src="https://picsum.photos/300/200?random=4" 
+                            alt="Projeto Renascer - apoio a famílias" 
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Projeto Renascer</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Apoio integral para famílias em situação de extrema pobreza.
+                        </p>
+                        <button class="w-full bg-primary-500 text-white py-2 rounded-full hover:bg-primary-600 transition-colors">
+                            Ver Mais
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Organization 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img 
+                            src="https://picsum.photos/300/200?random=5" 
+                            alt="Fundação Verde Vida - proteção ambiental" 
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Fundação Verde Vida</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Preservação ambiental e desenvolvimento sustentável em comunidades.
+                        </p>
+                        <button class="w-full bg-primary-500 text-white py-2 rounded-full hover:bg-primary-600 transition-colors">
+                            Ver Mais
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Como Funciona
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Em apenas 3 passos simples você pode começar a fazer a diferença
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-primary-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white text-2xl font-bold">1</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Criar Conta</h3>
+                    <p class="text-gray-600">
+                        Registre-se em nossa plataforma de forma rápida e segura.
+                    </p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-primary-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span class="text-white text-2xl font-bold">2</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Escolher ONG</h3>
+                    <p class="text-gray-600">
+                        Explore organizações verificadas e escolha aquela que mais se identifica.
+                    </p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-primary-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span class="text-white text-2xl font-bold">3</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Agendar Doação</h3>
+                    <p class="text-gray-600">
+                        Defina o valor e a frequência da sua doação de forma simples.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-16 bg-primary-500">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+            Pronto para fazer a diferença?
+            </h2>
+            <p class="text-primary-100 text-lg mb-8 max-w-2xl mx-auto">
+            Junte-se a milhares de doadores que estão transformando vidas através da solidariedade.
+            </p>
+            <button class="bg-white text-primary-500 px-8 py-3 rounded-full hover:bg-gray-100 transition-colors font-medium">
+            Começar Agora
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-primary-500 rounded-full"></div>
+                        <span class="text-xl font-semibold">GestãoDoações</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Conectando doadores a organizações que fazem a diferença.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Links 1 -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Plataforma</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Sobre Nós</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Como Funciona</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Organizações</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Transparência</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Links 2 -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Suporte</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contato</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacidade</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Termos</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Receba novidades sobre doações</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Seu e-mail" class="bg-gray-700 text-white px-4 py-2 rounded-l-full focus:outline-none focus:ring-2 focus:ring-primary-500 w-full">
+                        <button class="bg-primary-500 px-4 py-2 rounded-r-full hover:bg-primary-600 transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 GestãoDoações. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Define data at the beginning
+        const organizations = [
+            {
+                "id": 1,
+                "name": "ONG Esperança",
+                "description": "Apoio educacional para crianças em situação de vulnerabilidade.",
+                "image": "https://picsum.photos/300/200?random=2"
+            },
+            {
+                "id": 2,
+                "name": "Instituto Solidário",
+                "description": "Cuidados e assistência para idosos em situação de abandono.",
+                "image": "https://picsum.photos/300/200?random=3"
+            },
+            {
+                "id": 3,
+                "name": "Projeto Renascer",
+                "description": "Apoio integral para famílias em situação de extrema pobreza.",
+                "image": "https://picsum.photos/300/200?random=4"
+            },
+            {
+                "id": 4,
+                "name": "Fundação Verde Vida",
+                "description": "Preservação ambiental e desenvolvimento sustentável em comunidades.",
+                "image": "https://picsum.photos/300/200?random=5"
+            }
+        ];
+        
+        // Navigation handling
+        document.addEventListener("DOMContentLoaded", function() {
+            // Prevent default anchor behavior
+            const links = document.querySelectorAll("a");
+            links.forEach(link => {
+                link.addEventListener("click", function(e) {
+                    if (this.getAttribute("href") === "#") {
+                        e.preventDefault();
+                    }
+                });
+            });
+            
+            // Button click handlers
+            const buttons = document.querySelectorAll("button");
+            buttons.forEach(button => {
+                button.addEventListener("click", function() {
+                    const buttonText = this.textContent.trim();
+                    if (buttonText === "Quero Doar" || buttonText === "Quero Receber" || buttonText === "Começar Agora" || buttonText === "Criar Conta") {
+                        alert("Redirecionando para a página de " + buttonText);
+                    }
+                });
+            });
+        </script>
+</body>
+</html>
